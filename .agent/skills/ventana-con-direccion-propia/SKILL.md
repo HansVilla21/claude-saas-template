@@ -206,3 +206,7 @@ test('cada sección tiene su página y su versión en ventana', () => {
 - `auditar-responsive-midiendo`: el script de desborde y por qué hay que descontar los scrollers intencionales.
 - `verificar-visual-midiendo-contraste`: los títulos chicos de los grupos, con el gris de siempre (`text-muted`), daban 3,84:1 medido. Oscurecidos, 5,07:1.
 - `verificar-funcionamiento-end-to-end`: guardar desde adentro y confirmar contra la base tras recargar.
+
+## Apéndice 2026-12-10: replaceState y el router de Next
+
+`history.replaceState(window.history.state, '', url)` conserva el estado del router de Next, que al refrescar **vuelve a escribir la dirección vieja**. Para que no pase, mandar `null` como estado.

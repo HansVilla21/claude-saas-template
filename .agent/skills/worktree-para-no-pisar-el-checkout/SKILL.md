@@ -189,3 +189,7 @@ Ruta **absoluta** siempre. Si ya pasó: `CI=true pnpm install --frozen-lockfile`
 - **Si dos revisores se contradicen, se prueba en el mundo real**, no se vota.
 - Las pruebas **contra la base** de dos copias a la vez chocan por espera de candado: volvé a correr la que falló, **sola**.
 - **Cerrá limpio:** borrá las copias (arriba), las ramas locales ya unidas, y comprobá que la principal quedó en su rama y con sus dependencias.
+
+## Apéndice 2026-12-10: instalar en una copia que comparte dependencias
+
+Una instalación **cortada a la mitad** en una copia que presta `node_modules` dejó 31 paquetes **vacíos** para todas. Si de pronto fallan imports que no se tocaron, revisá el tamaño de las carpetas antes de depurar el código, y evitá instalar mientras otra sesión usa el mismo árbol.

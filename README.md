@@ -16,7 +16,7 @@ Hola, voy a iniciar un proyecto nuevo de SaaS y quiero usar como base mi templat
 Hacé lo siguiente, en este orden:
 
 1. Cloná el repo `https://github.com/HansVilla21/claude-saas-template.git` en esta carpeta.
-2. Leé `CLAUDE.md`, `README.md` y `.agent/skills/README.md` del template para entender qué tengo disponible (agentes, las 202 skills de proceso, frameworks, estructura).
+2. Leé `CLAUDE.md`, `README.md` y `.agent/skills/README.md` del template para entender qué tengo disponible (agentes, las 228 skills de proceso, frameworks, estructura).
 2b. Corré `git config core.hooksPath .githooks` en el clon — el hook que bloquea commits en `main` no viaja solo y sin eso no corre.
 3. Antes de empezar a setup, hacéme SOLO estas 3 preguntas:
    - ¿Cuál es el nombre del proyecto? (slug en kebab-case, ej. `mi-saas`)
@@ -70,7 +70,7 @@ El reviewer tiene **veto**: audita antes de que el workflow llegue al founder.
 - `langchain-prompt-designer` — system prompts de agentes LangChain (CO-STAR + TIDD-EC + pre-mortem)
 - `prompt-reviewer` — checklist pre-deploy de la metodología Momentum
 
-### 202 skills de proceso (`.agent/skills/`)
+### 228 skills de proceso (`.agent/skills/`)
 
 **El activo más valioso del template.** Cada una salió de un problema real que ya costó tiempo, y documenta **el gotcha**, no solo el procedimiento.
 
@@ -78,25 +78,26 @@ El reviewer tiene **veto**: audita antes de que el workflow llegue al founder.
 
 | Familia | Cuántas | Las imprescindibles |
 |---|---|---|
-| Método y verificación | 21 | `verificar-funcionamiento-end-to-end`, `probar-camino-produccion-sin-efectos-externos`, `probar-migracion-contra-base-viva-con-rollback`, `verificar-base-del-pr-antes-de-mergear` |
-| Datos, RLS y seguridad de base | 23 | `detectar-escritura-filtrada-rls`, `rls-write-bloqueada-por-policy-desalineada` |
-| Multi-tenant y SaaS | 16 | `config-por-tenant-no-literal-en-el-flujo`, `catalogo-multifuncional-por-preset` |
-| Bot, n8n y LangChain | 25 | `n8n-workflow-build-script`, `bot-handoff-system-end-to-end` |
-| WhatsApp, webhooks e integraciones | 30 | `bsp-media-expira-archivar-propio`, `webhook-fanout-sin-reconciliacion` |
-| UI, UX y frontend | 36 | `auditar-responsive-midiendo`, `acciones-en-lote-seguras` |
-| Números, dinero y tiempo | 11 | `porcentaje-necesita-minimo-muestra`, `inicio-dia-timezone-fija` |
-| Sitio, catálogo y CMS para PYME | 8 | `auditar-datos-antes-de-programar-features`, `chatbot-web-tools-sobre-datos-vivos`, `supabase-free-se-pausa-y-tumba-el-sitio` |
+| Método y verificación | 24 | `verificar-funcionamiento-end-to-end`, `probar-camino-produccion-sin-efectos-externos`, `probar-migracion-contra-base-viva-con-rollback`, `verificar-base-del-pr-antes-de-mergear` |
+| Datos, RLS y seguridad de base | 24 | `detectar-escritura-filtrada-rls`, `rls-write-bloqueada-por-policy-desalineada` |
+| Multi-tenant y SaaS | 18 | `config-por-tenant-no-literal-en-el-flujo`, `catalogo-multifuncional-por-preset` |
+| Bot, n8n y LangChain | 31 | `n8n-workflow-build-script`, `bot-handoff-system-end-to-end` |
+| WhatsApp, webhooks e integraciones | 35 | `bsp-media-expira-archivar-propio`, `webhook-fanout-sin-reconciliacion` |
+| UI, UX y frontend | 41 | `auditar-responsive-midiendo`, `acciones-en-lote-seguras` |
+| Números, dinero y tiempo | 14 | `porcentaje-necesita-minimo-muestra`, `inicio-dia-timezone-fija` |
+| Sitio, catálogo y CMS para PYME | 9 | `auditar-datos-antes-de-programar-features`, `chatbot-web-tools-sobre-datos-vivos`, `supabase-free-se-pausa-y-tumba-el-sitio` |
 | SaaS con motor de IA generativa | 8 | `causa-raiz-mala-calidad-ia-esta-en-el-input`, `motor-de-recetas-de-prompts-para-imagen`, `probar-motor-ia-fuera-de-la-app` |
-| Auth y deploy | 10 | `deploy-seguro-vercel-preview-prod` |
+| Auth y deploy | 11 | `deploy-seguro-vercel-preview-prod` |
 | Entregar el proyecto | 1 | `reporte-de-traspaso-del-proyecto` |
 | Estrategia, marca y oferta | 8 | `arrancar-angosto-antes-de-ensanchar`, `filtro-de-esencia-de-marca`, `matar-el-olor-a-ia` |
 | Ejecución y modo de trabajo del founder | 3 | `tarjeta-de-hoy-una-sola-cosa`, `perfil-de-operador-del-founder`, `archivar-en-vez-de-borrar` |
+| Cotizar | 1 | `cotizar-crm-desde-llamada` |
 
 > Los números salen del índice temático, no se escriben a mano. `node scripts/verificar-indice-de-skills.mjs` avisa si algún contador o alguna familia dejó de cuadrar (y con `--arreglar` corrige la tabla).
 
 **El hilo común de las que más duelen:** casi todas existen porque algo *parecía funcionar y no funcionaba*. Un `update` bajo RLS que afecta 0 filas y responde éxito. Un nodo que reporta `success` sin escribir. Un PR que dice `MERGED` y cuyo código nunca llegó a producción. Un CDN que borra los archivos a los 7 días sin avisar.
 
-### 62 skills de Claude Code (`.claude/skills/`)
+### 64 skills de Claude Code (`.claude/skills/`)
 
 | Suite | Skills |
 |---|---|
@@ -107,6 +108,7 @@ El reviewer tiene **veto**: audita antes de que el workflow llegue al founder.
 | Marketing | product-marketing-context, copywriting, page-cro, signup-flow-cro, onboarding-cro, paywall-upgrade-cro, pricing-strategy, marketing-psychology |
 | Seguridad | owasp-security + 11 supabase-pentest |
 | Infraestructura | meta-pixel-capi, vercel-domain-migration, onvo-setup, onvo-checkout-flow, onvo-troubleshooting |
+| Marca y legal | marca-momentum, blindaje-cr |
 
 ### Frameworks
 
@@ -124,11 +126,11 @@ Material curado para los agentes — Vercel agent-skills, GSAP, Emil Kowalski, T
 .
 ├── .claude/
 │   ├── agents/                17 agentes reusables
-│   └── skills/                62 skills de Claude Code (slash commands)
+│   └── skills/                64 skills de Claude Code (slash commands)
 ├── .agent/
 │   └── skills/
-│       ├── README.md          ← índice temático de las 200 skills
-│       └── <141 carpetas>/     una SKILL.md cada una
+│       ├── README.md          ← índice temático de las 228 skills
+│       └── <228 carpetas>/     una SKILL.md cada una
 ├── .githooks/
 │   └── pre-commit             Bloquea commits directos en main (ver abajo)
 ├── memory/

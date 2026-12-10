@@ -361,3 +361,9 @@ Lo que el bot hizo bien y conviene pedirle a cualquier texto de módulo así:
   preguntó el peso, que el nombre del producto sí trae.
 - Medicamentos, que no son del rubro: lo dijo en una línea, no pasó, y buscó
   el termómetro que pidió después.
+
+## Apéndice 2026-12-10: lo que el bot manda y no se vende
+
+- Pestaña **«Información»** junto a «Productos»: foto, PDF, texto o enlace que el bot puede mandar. El bot ve una **lista corta** (tope 20) en la parte cacheada del prompt, con referencias que el código resuelve.
+- **Elegir qué fotos** además de la portada puede mandar el bot (nombre corto y un interruptor, apagado): cambió 824 productos de comportamiento en el control negativo y ninguno sin marcar.
+- **Agotado que no vuelve:** opción por negocio para que el bot no prometa «cuándo llega». Y ojo con las tallas en −1 de la tienda: sumarlas daba «agotado» a productos con tallas vivas (65 de 66).

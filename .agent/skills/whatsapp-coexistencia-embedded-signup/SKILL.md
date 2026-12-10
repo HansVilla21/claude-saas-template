@@ -296,3 +296,8 @@ la producción quedó intacta. En la función del webhook, 14 pruebas con los
 - [ ] Probar en una cuenta nueva con el número vacío: conectar en una cuenta viva apaga su línea
 - [ ] Por un BSP: no conectar en los últimos días del mes; si el bind falla, ver `bind-a-medias-cierre-de-meta.md`
 - [ ] Historial sin `errors`/`unsupported`; nombres de relleno nunca a la vista ni en mensajes
+
+## Apéndice 2026-12-10: lo que se pierde si algo falla antes del QR
+
+- **Otro proveedor con su línea de crédito** en la cuenta del cliente bloquea el alta («already using a payment method», #100). Se revisan las **líneas de crédito antes** del QR: el historial y los contactos Meta los manda **una vez**, y `smb/bind` no vuelve a compartirlos.
+- Mientras el número está caído **nada llega en vivo**. Lo que entra después por la importación del historial **no dispara el bot, no marca no leído y no abre la ventana de 24 h** (queda sin `last_inbound_at`). No concluyas «nadie contestó» a partir de `created_at`.

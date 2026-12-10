@@ -155,3 +155,8 @@ Regla: **antes de correr una puesta al día masiva, arreglá lo demás, y despu�
 - `vigilar-proveedor-que-no-avisa`: la máquina de estados (dos fallas seguidas, un aviso por caída y por vuelta) que se reusa acá por proceso.
 - `distinguir-detenido-a-proposito-de-roto`: para no contar como caída lo que se detuvo a propósito.
 - `orden-visual-que-decide-el-motor`: el otro caso de «el analista no hace su trabajo», con causa de configuración.
+
+## Apéndice 2026-12-10: el tope de la recarga y el retiro de modelos
+
+- La recarga automática del proveedor **tenía un tope mensual** (US$100) y ese mes iban ~US$120: segunda y tercera caída. 1.077 análisis fallaron; la alerta sonó pero nadie la vio por 9 h. Mirar el tope, no solo que la recarga esté prendida.
+- **Los modelos también se caen por retiro.** Con fecha anunciada: inventario por proceso (qué modelo usa cada uno), una tarea programada una semana antes y revisar primero el costo del reemplazo.

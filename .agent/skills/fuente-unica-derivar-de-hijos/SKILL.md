@@ -107,3 +107,12 @@ agg: { ...prev, assignedUserId: existing.assignedUserId, primaryConvId: existing
 - `supabase-realtime-broadcast-pattern` — el canal por agency que hay que patchear en el paso 5.
 - `crm-inbox-conv-list-filters-strip` — la otra mitad del inbox donde vive el filtro "Míos".
 - `crm-contact-detail-tabs` — la ficha de detalle que también deriva el dato (paso 3/4).
+
+## Apéndice 2026-12-10: un cierre cuenta el día que cerró
+
+Regla del founder: «la fecha del cierre debe ser el día que cerró, no importa cuándo haya entrado el lead».
+
+- **Una sola función** decide quién cerró en un período (pasó a ganado en el período y sigue en ganado), usada por todos los reportes, la exportación y las herramientas de la IA, con una **prueba que se pone roja** si alguien vuelve a calcular cierres aparte.
+- Al usar el historial, no inventar fecha para quien cerró antes de que existiera: solo cuenta en «Todo», con una línea que lo explica.
+- Un porcentaje de por vida (cierres ÷ todos los que trajo el anuncio) no castiga a los anuncios nuevos como sí lo hacía mezclar período y personas.
+- El conector con sesión propia no podía leer el historial bajo RLS y devolvía 0 filas **sin error**.

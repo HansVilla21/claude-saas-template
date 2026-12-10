@@ -51,7 +51,7 @@ Este NO es un proyecto en sí — es la **base reusable** desde la que se inicia
 │   │                    (el reviewer tiene VETO; ver "Construcción de Workflows n8n")
 │   │                  · prompting (2): langchain-prompt-designer (system prompts de
 │   │                    agentes LangChain), prompt-reviewer (checklist pre-deploy)
-│   └── skills/        62 skills de Claude Code (slash commands), por familia:
+│   └── skills/        64 skills de Claude Code (slash commands), por familia:
 │                      · UI/UX y diseño (13): ui-ux-pro-max, ui-styling, design,
 │                        design-system, brand, brandkit, banner-design, slides,
 │                        emil-design-eng, taste-skill, minimalist-skill,
@@ -82,8 +82,9 @@ Este NO es un proyecto en sí — es la **base reusable** desde la que se inicia
 │                        chatbot-manychat-supabase-multicanal,
 │                        vercel-domain-migration, onvo-setup,
 │                        onvo-checkout-flow, onvo-troubleshooting
+│                      · marca y legal (2): marca-momentum, blindaje-cr
 ├── .agent/
-│   └── skills/        215 skills de proceso reusables:
+│   └── skills/        228 skills de proceso reusables:
 │                      Originales (5): creador-de-skills (meta-skill),
 │                      evaluar-icp, definir-avatar, descubrir-dolor, construir-oferta.
 │                      Tier 1 — Bot/N8N/WhatsApp core (5, capturadas 2026-05-21):
@@ -2584,6 +2585,84 @@ Este NO es un proyecto en sí — es la **base reusable** desde la que se inicia
                       el diff antes de pasar a la Cola, no el reporte; probar pantallas con el
                       usuario de prueba local en vez de pedir login. Hans: «así me encanta
                       trabajar»).
+│                      Tier 87 — La IA que entra a tu sistema (3, capturadas 2026-12-10 del
+│                      conector MCP del CRM, en producción): conector-mcp-para-tu-saas (⭐
+│                      cross-project: que el equipo use tu SaaS desde Claude con OAuth de
+│                      Supabase sin que el token sirva fuera del conector —tres anillos: app
+│                      que lo rechaza, rol sin permisos puesto por un hook y políticas
+│                      restrictivas—; consentimiento que nunca guarda el permiso, porque si
+│                      no Supabase aprueba solo; revocar por la fecha de la SESIÓN y no por
+│                      el iat; frenar las funciones definer; 36 pruebas de punta a punta
+│                      cazaron lo que las unitarias no) · escritura-por-ia-sin-aprobaciones
+│                      (⭐ la cola de aprobaciones resultó tediosa a los dos días: todo entra
+│                      directo con historial, Deshacer, aviso y topes; md5 de origen bajo
+│                      candado para no pisar; permisos por persona; secretos nunca) ·
+│                      candado-revisado-que-apaga (una consulta que devuelve los huecos,
+│                      corre cada hora y APAGA la función; la corre cada ensayo; «RLS sin
+│                      políticas» no le alcanza —así apagó el conector 10 minutos después de
+│                      un merge—).
+│                      Tier 88 — El mensaje que se queda en «Enviando» (1):
+│                      envios-que-sobreviven-al-deploy (⭐ cross-project: cada deploy cambia
+│                      el id de las server actions y la pestaña vieja falla callada —135
+│                      mensajes en cola en 7 negocios—; ruta estable, reclamo atómico,
+│                      barrido por minuto, «Reintentar», aviso de versión nueva y Skew
+│                      Protection).
+│                      Tier 89 — Editar lo que está corriendo (1):
+│                      cambiar-flujo-prendido-sin-mandar-atras (⭐ apagar «reiniciar si
+│                      contesta» o alargar un retraso mandaba de golpe 71 mensajes; la marca
+│                      de «ya salió» mira cualquier tanda, un trigger guarda el retraso
+│                      anterior, la pantalla avisa y cada flujo puede excluir gente).
+│                      Tier 90 — El robot que habla por el dueño (1):
+│                      mensaje-automatico-no-es-persona (⭐ la bienvenida automática del
+│                      celular callaba al bot en cientos de chats; se reconoce por hábito
+│                      —texto repetido y pegado al cliente— y no por tiempo y largo; hábito
+│                      a 10 s, reconocimiento hasta 60 s).
+│                      Tier 91 — Lo que se calcula no se le pregunta al modelo (1):
+│                      horario-lo-calcula-el-sistema (si el negocio está abierto sale del
+│                      código; abierto no se le da la próxima apertura porque la copia;
+│                      revisión de la burbuja que contradice, una sola vez y nunca mudo;
+│                      medido abierto y cerrado: 6 de 13 antes, 0 de 26 después).
+│                      Tier 92 — «Solo para uno», probado (1):
+│                      cambio-opcional-que-no-toca-a-nadie (⭐ cross-project: foto antes y
+│                      después byte a byte sobre todos los clientes, corrida A/A para lo que
+│                      ya cambia solo y control negativo que debe dar muchas diferencias:
+│                      3.467 de 3.467 idénticos, 824 con el filtro quitado).
+│                      Tier 93 — Cuánto cuesta cada cliente (1):
+│                      costo-real-de-ia-por-cliente (anotar el uso donde se llama, un trigger
+│                      por mensaje cobrado en vez de sumar el crudo —de 4,6 s a 0,8 s—,
+│                      precio solo del «entregado», crédito y servidores repartidos y lo
+│                      estimado dicho como estimado).
+│                      Tier 94 — A quién le toca (2): rutas-y-zonas-configurables-del-bot
+│                      (según qué pide y de dónde es, a quién va, todo configurable; el
+│                      modelo pasa el texto y el servidor resuelve sin adivinar nunca) ·
+│                      bot-agenda-citas-en-el-chat (tres herramientas sobre la misma lectura
+│                      y los mismos candados que la página pública; «por aprobar»; se subió
+│                      apagado).
+│                      Tier 95 — El rojo que se ignora (1): ci-sobre-deuda-que-no-se-ignora
+│                      (bloquea tipos, pruebas y lint de lo tocado; la deuda vieja se cuenta
+│                      en un job que no frena).
+│                      Tier 96 — Probar el bot de verdad (1): probar-bot-con-escenarios (⭐
+│                      un escenario inventado por regla dura del prompt, revisor automático de
+│                      TODAS las respuestas con control negativo —trae el .py—, clasificar
+│                      antes de arreglar y escalera config → prompt → código).
+│                      Tier 97 — Marca y blindaje (2, en `.claude/skills/`, venían de las
+│                      skills globales): marca-momentum (línea gráfica e isologo) y
+│                      blindaje-cr (cláusulas de Costa Rica para propuestas y contratos).
+│                      Extensiones de la cosecha 2026-12-10 (apéndices al final de cada una):
+│                      coordinar-sesiones-registro-unico (reescrita con el método global),
+│                      whatsapp-proactivo-a-staff, vigilar-proveedor-que-no-avisa,
+│                      whatsapp-coexistencia-embedded-signup, coexistencia-leido-y-sin-leer,
+│                      clasificar-por-lista-no-por-fallback, texto-literal-por-marcador,
+│                      revisor-adversarial-para-decisiones-de-ia,
+│                      dependencia-secundaria-que-cae-en-silencio,
+│                      deploy-seguro-vercel-preview-prod, importacion-con-lote-deshacible,
+│                      orden-visual-que-decide-el-motor, fuente-unica-derivar-de-hijos,
+│                      distinguir-detenido-a-proposito-de-roto,
+│                      bot-handoff-system-end-to-end, bot-multibubble-output-flow,
+│                      manual-de-ayuda-dentro-del-producto,
+│                      catalogo-multifuncional-por-preset, salida-a-crm-externo,
+│                      setup-correo-auth-saas, worktree-para-no-pisar-el-checkout,
+│                      git-footguns-de-sesion, ventana-con-direccion-propia.
                       Sin tier (estaban en disco y NO figuraban en el índice — detectadas
 │                      2026-08-24 con el grep carpeta-por-carpeta que manda
 │                      cosechas-en-paralelo-sin-pisarse): borrar-entidad-con-fk-no-action

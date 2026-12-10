@@ -132,3 +132,9 @@ Un campo que el cliente cambia como **cosmético** y un motor que lo lee como **
 - `opciones-del-modelo-con-significado`: lo que el modelo recibe como opciones es parte de la interfaz.
 - `config-que-deja-el-sistema-mudo`: una configuración guardable que vuelve imposible el caso feliz.
 - `config-por-tenant-no-literal-en-el-flujo`: lo que parece configuración y no lo es.
+
+## Apéndice 2026-12-10: el estado que nadie puede sacar
+
+El analista que solo mueve **hacia adelante** convirtió un estado en la posición 37 en un callejón: quien llegaba ahí no salía nunca, y los seguimientos que lo miraban le seguían escribiendo.
+
+Para lo que es un hecho (cita agendada o cancelada), el estado se pone **con un trigger en la tabla de citas**, configurable por negocio, y no desde el modelo: no mueve si la cita es pasada o está por aprobar; cancelar mueve solo si no le queda otra cita; nunca saca a nadie de un estado ganado ni lo manda a uno; revierte solo si sigue en el estado que puso la cita. Así vale para la agenda, la página pública y el bot.

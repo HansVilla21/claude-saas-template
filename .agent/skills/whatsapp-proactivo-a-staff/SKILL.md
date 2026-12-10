@@ -154,3 +154,12 @@ nada.
 `outbound-delivery-server-action` (envío saliente confiable) ·
 `rls-write-bloqueada-por-policy-desalineada` (writes user-bound que fallan
 silencioso) · `probar-migracion-contra-base-viva-con-rollback` (verificar en prod).
+
+## Apéndice 2026-12-10: Meta puede recategorizar tu plantilla de aviso
+
+La plantilla genérica de avisos internos pasó de **UTILITY a MARKETING** y Meta empezó a rechazar **~1 de cada 3** envíos (error 131049): a una persona le llegaban 22 de 64. El registro decía «sent» todo el tiempo.
+
+- **Una plantilla UTILITY por aviso, con texto fijo.** La genérica con el texto en una variable volvió a ser recategorizada.
+- **La genérica queda como respaldo** mientras Meta aprueba las nuevas.
+- **El estado real no es el del envío:** se guarda el id del proveedor y un cron cada 5 minutos consulta cada mensaje. Si falló tarde, se reintenta **una** vez con la otra plantilla (índice único sobre `reintento_de`, nada de reintentar lo viejo).
+- **Segundo canal** (push al celular y campana) para lo de seguridad y las caídas.

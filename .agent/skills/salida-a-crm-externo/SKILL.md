@@ -165,3 +165,11 @@ Usá un número que **nunca le escribió** al negocio, y avisale al cliente ante
 3. Conexión, y la pantalla avisa: la fuente «WhatsApp» no existe y falta el dueño de respaldo. Se eligen una opción que ya tenían y el respaldo.
 4. Prueba real: creado a los 17 s; 3 cambios en un envío. Dos arreglos medidos contra su cuenta: el Lead borrado y el enlace.
 5. Envío masivo sin reglas: 78 creados, 10 actualizados (7 ya existían), 0 fallos, 88 de 88, y «Fecha de Captación» vacía.
+
+## Apéndice 2026-12-10: cuándo mandar y los campos del cliente
+
+- Por negocio: **«apenas escribe»** o **«cuando queda agendado o pasa a una persona»**. El cliente suele querer lo segundo: que su CRM no se llene de curiosos.
+- Su diseño puede **exigir Nombre**: se completa con el del perfil o el número.
+- Sus **campos propios** por una tabla de equivalencias en pantalla; la búsqueda de duplicados también por su campo de móvil.
+- A un registro recién encontrado **se le conserva** lo que ya tiene; después viaja solo lo que cambia de tu lado.
+- Antes de conectar: solo GET de metadatos y diseño, y una búsqueda con datos inventados.
