@@ -1,6 +1,6 @@
 # Índice de skills de proceso (`.agent/skills/`)
 
-**213 skills.** Las leen los agentes vía Read tool: `.agent/skills/<nombre>/SKILL.md`.
+**228 skills.** Las leen los agentes vía Read tool: `.agent/skills/<nombre>/SKILL.md`.
 
 Cada una salió de un problema real que ya nos costó tiempo, y documenta **el gotcha**, no solo el procedimiento. Las marcadas ⭐ son **cross-project**: valen en cualquier proyecto, no solo en este.
 
@@ -36,6 +36,9 @@ Cómo saber que algo funciona de verdad. Si vas a decir "listo", empezá acá.
 | ⭐ `clasificar-por-lista-no-por-fallback` | Una rama "todo lo demás" con efecto hacia afuera (un mensaje, un correo, un cobro) también le responde a lo que el proveedor invente mañana. Clasificar por lista explícita |
 | ⭐ `config-que-deja-el-sistema-mudo` | Un guard escrito para el caso feliz (`desde < hasta`, `min < max`) que una configuración rara no cumple nunca: el sistema no tira error, se calla. Validar la combinación al guardar |
 | `rama-de-salida-varios-prs` | Juntar N PRs listos en UNA rama que se prueba como producto antes de mergear: el orden, los que se tocan entre sí, y construir encima de lo que todavía no está en `main` |
+| ⭐ `coordinar-sesiones-registro-unico` | Sesiones hijas en paralelo sin que el founder se pierda: registro del día, decisiones numeradas de a una y un cuadrito con un solo «Te toca» |
+| `ci-sobre-deuda-que-no-se-ignora` | CI en un repo con deuda vieja: bloquea lo tocado y cuenta lo viejo sin frenar |
+| ⭐ `cambio-opcional-que-no-toca-a-nadie` | «Sin la opción queda igual»: foto antes y después byte a byte, corrida A/A y control negativo |
 
 ## 🗄️ Datos, RLS y seguridad de base
 
@@ -66,6 +69,7 @@ El grupo con más incidentes del proyecto. Casi todos comparten un modo de fallo
 | ⭐ `historial-de-cambios-por-trigger` | "¿Quién cambió esto y cómo llegó a este estado?": historial por trigger en una tabla propia, no un `audit_log` genérico que nadie llena. Primero se cuentan todos los caminos que escriben la columna |
 | ⭐ `supabase-disco-lleno-pasa-a-solo-lectura` | El disco de Supabase se llena, la base pasa a solo lectura y el sistema entero se calla: REST da 522 o se cuelga mientras auth y las Edge Functions contestan rápido |
 | ⭐ `vigilancia-cruzada-dos-testigos` | El sistema se cae y **nadie se entera** porque lo que tenía que avisar vive adentro de lo caído (pg_cron no corre con la base en solo lectura; el cron de Vercel no corre con Vercel apagado). Dos testigos en lados opuestos que se miran entre sí, prueba de **escritura**, aviso reclamado una vez, deduplicar sin estado cuando el estado es lo caído, y un aviso para cuando el respaldo tapa la caída |
+| ⭐ `candado-revisado-que-apaga` | Una consulta que busca huecos cada hora y apaga la función de riesgo; «RLS sin políticas» no le alcanza |
 
 ## 🏢 Multi-tenant y SaaS
 
@@ -87,6 +91,8 @@ El grupo con más incidentes del proyecto. Casi todos comparten un modo de fallo
 | ⭐ `portar-bot-n8n-propio-al-crm` | Mover el bot propio de n8n de un cliente (prompts, persona, historial) al bot único del CRM multi-tenant, donde cada tenant aporta su `bot_config` |
 | ⭐ `reparto-leads-por-porcentaje` | Repartir los leads nuevos entre el equipo en proporciones (60/40) aunque los atienda un bot. El «round robin» que ya existía nunca asignó una conversación (un CHECK rechazaba el valor y el error se tragaba), «el que tiene menos» con 60/40 da 5/5, y guardar el dueño en la fila que el bot lee **lo dejaba mudo** |
 | ⭐ `descargar-editar-subir-con-cabecera` | Alguien no técnico cambia un texto largo que vive en la base (un prompt, una plantilla) bajándolo, editándolo con su IA y subiéndolo. El archivo dice adentro de qué tenant y de qué versión salió: el de otro cliente no se sube y no se pisa lo que alguien subió en el medio |
+| ⭐ `conector-mcp-para-tu-saas` | Que el equipo use tu SaaS desde Claude: OAuth, token que no sirve fuera del conector y desconexión que corta |
+| ⭐ `escritura-por-ia-sin-aprobaciones` | La IA escribe directo, con historial, Deshacer, aviso, topes y sin pisar lo de otro |
 
 ## 🤖 Bot, n8n y LangChain
 
@@ -117,6 +123,12 @@ El grupo con más incidentes del proyecto. Casi todos comparten un modo de fallo
 | ⭐ `workflow-n8n-activo-sin-recibir` | Un workflow ACTIVO puede no estar recibiendo nada: un bot 3 días mudo, en verde y sin un error. Verificar la entrada, sobre todo al migrar un número, cambiar de proveedor o conectar un tenant |
 | `cargar-prompt-al-motor` | Cargar en el motor un prompt escrito afuera. Regla del founder (2026-10-17): el texto del autor va **tal cual** y sus trampas se le reportan; lo nuestro es la config (Sonnet 5, aviso al pasar, topes sacados de su texto). Cargado no es listo: se mide el estilo contra sus reglas antes de decir "listo" |
 | ⭐ `texto-literal-por-marcador` | El negocio quiere que el bot mande **su** texto tal cual ("como copy paste") y el modelo lo resume, y aunque lo copie la limpieza, el partidor y el recortador lo cambian. El modelo **elige** un marcador `[FICHA:ref]` y el código pega el texto exacto en su propio mensaje; la memoria guarda el marcador. Medido: un recordatorio al final sin las excepciones de la nota las anula |
+| ⭐ `probar-bot-con-escenarios` | Un escenario por regla dura, revisor automático de todas las respuestas con control negativo |
+| ⭐ `horario-lo-calcula-el-sistema` | El bot promete «en unos minutos» con el negocio cerrado: el horario lo calcula el código |
+| `rutas-y-zonas-configurables-del-bot` | Según qué pide y de dónde es, a quién va: configurable y sin adivinar |
+| `bot-agenda-citas-en-el-chat` | Ofrecer horarios y reservar dentro del chat con los mismos candados que la página |
+| ⭐ `orden-visual-que-decide-el-motor` | El orden de columnas que el usuario arrastra y que el motor lee como regla |
+| ⭐ `dependencia-secundaria-que-cae-en-silencio` | El bot contesta y el análisis, los audios o las fotos llevan días fallando |
 
 ## 💬 WhatsApp, webhooks e integraciones
 
@@ -152,6 +164,11 @@ El grupo con más incidentes del proyecto. Casi todos comparten un modo de fallo
 | ⭐ `coexistencia-leido-y-sin-leer` | Con coexistencia: "los chats se abren solos" en el celular, no queda la burbujita de nuevos, o el lead ve azul y nadie le contestó. "Leído" en WhatsApp y "sin leer" en el CRM |
 | `primer-contacto-sin-texto` | Leads de anuncios click-to-WhatsApp que llegan como `unsupported` (error `131060`) sin texto y nunca reciben respuesta, y que además inflan el "Sin atribución" de las campañas |
 | ⭐ `wamid-dos-formatos-y-memoria-del-bot` | Borrar o editar un mensaje de WhatsApp: la API no lo permite (el cliente lo sigue viendo), el `revoke`/`edit` da `target_not_found`, y el bot tiene que olvidarlo en su propia memoria |
+| ⭐ `envios-que-sobreviven-al-deploy` | Mensajes en «Enviando» para siempre después de un deploy |
+| ⭐ `mensaje-automatico-no-es-persona` | La bienvenida automática del celular calla al bot |
+| ⭐ `cambiar-flujo-prendido-sin-mandar-atras` | Editar un seguimiento prendido mandaba de golpe a quien ya había pasado |
+| `recordatorios-de-cita-sin-el-motor-de-seguimientos` | Avisar antes de la cita sin colgarse del motor de mensajes programados |
+| ⭐ `avisos-push-pwa-sin-app-de-tienda` | Que el celular avise con el sistema cerrado, sin publicar una app |
 
 ## 🎨 UI, UX y frontend
 
@@ -195,6 +212,9 @@ El grupo con más incidentes del proyecto. Casi todos comparten un modo de fallo
 | `canal-realtime-compartido-por-topic` | Dos componentes montados a la vez (la campana de escritorio y la de celular escondida con CSS) piden el mismo canal de Realtime y uno queda sordo: "las notificaciones no son confiables" sin nada mal en la base |
 | ⭐ `lectura-y-realtime-sin-hueco` | El mensaje que cae entre la lectura inicial y la suscripción al canal: está en la base y en la lista, pero no en el chat abierto hasta recargar. Toda pantalla que arma su estado con lectura + stream en vivo |
 | `ventana-con-direccion-propia` | Un modal que se abre encima de donde estás y sigue teniendo URL (configuración, ficha, perfil, foto): se comparte, se recarga y se enlaza. Cuándo sí, y cuándo alcanza con un diálogo común |
+| ⭐ `ayuda-que-se-encuentra` | El manual está adentro y nadie encuentra nada: buscador que perdona y temas que espejan el menú |
+| ⭐ `formulario-que-escribe-en-el-contacto` | Formularios cuyas respuestas quedan en la ficha, decidiendo el destino en la base |
+| `citas-colectivas-todos-juntos` | Un servicio que dan varias personas a la vez e invitados del cliente |
 
 ## 📊 Números, dinero y tiempo
 
@@ -213,6 +233,7 @@ El grupo con más incidentes del proyecto. Casi todos comparten un modo de fallo
 | `feedback-con-recompensa-en-creditos` | Otorgamiento **manual**, para controlar costo y evitar gaming |
 | `watermark-en-display-plan-gating` | Nunca servir el master limpio a un free. Un overlay CSS es decoración, no seguridad |
 | ⭐ `comisiones-por-quincena-y-pagos-fijos` | Comisiones que se pagan en fechas fijas con factura (el 15 y el 28): cada pago se comisiona en la quincena en que ENTRÓ, el calendario es un dato que el cliente edita y no código, UNA función decide la factura de una fecha y un trigger guarda el resultado (recalcular con el calendario de hoy reescribe facturas pagadas), y los pagos fijos que se generan solos |
+| ⭐ `costo-real-de-ia-por-cliente` | Cuánto cuesta de verdad cada cliente: IA anotada, mensajes cobrados y fijos repartidos |
 
 ## 🔐 Auth y deploy
 
@@ -228,6 +249,7 @@ El grupo con más incidentes del proyecto. Casi todos comparten un modo de fallo
 | `programar-envios-cron-vercel` | ⚠️ El gotcha decide la feature: Hobby corre el cron 1×/día y no a la hora exacta. En su proyecto la feature se **quitó** en vez de mentirle al cliente |
 | `firma-electronica-simple-con-validez-legal` | Firmar sin comprar DocuSign y que la firma pruebe algo: identidad → código de un solo uso al canal ya registrado → confirmación, con el PDF **congelado** y su hash. Lo que falta casi siempre no es la identidad, es la integridad |
 | `rate-limit-en-memoria-no-existe-en-serverless` | Un `Map` de módulo no cuenta nada en producción, pero **frena perfecto en local** — así termina marcado como hecho. El estado del límite vive fuera del proceso y se prueba contra producción |
+| ⭐ `link-gastado-por-antivirus` | El antivirus del correo abre el enlace antes que la persona y lo gasta |
 
 ## 📦 Entregar el proyecto
 

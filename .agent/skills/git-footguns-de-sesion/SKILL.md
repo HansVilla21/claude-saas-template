@@ -124,3 +124,7 @@ git -C "$REPO" push origin "$sha:refs/heads/docs/mi-rama" || exit 1
 ## Relacionadas
 
 [[respaldo-total-espejo-privado-repo-de-repos]] · [[worktree-para-no-pisar-el-checkout]] · [[verificar-base-del-pr-antes-de-mergear]] · [[deploy-seguro-vercel-preview-prod]] · [[cosechas-en-paralelo-sin-pisarse]]
+
+## Apéndice 2026-12-10: Python en Windows escribe CRLF
+
+`Path.write_text` en Windows convierte `\n` en `\r\n`, y un texto cargado así llegó a la base con `\r`. Escribir en bytes (o `newline='\n'`), y contar los `\r` en lo que se sube: `git cat-file blob :ruta | tr -cd '\r' | wc -c`.

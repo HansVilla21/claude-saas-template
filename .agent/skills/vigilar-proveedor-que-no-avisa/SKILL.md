@@ -168,3 +168,12 @@ Relacionadas: `whatsapp-proactivo-a-staff` (plantillas y avisos al equipo por Wh
 - **Avisos:** campana al dueño y admins; WhatsApp por plantilla desde el número de Momentum al dueño y a los super_admin; franja roja para todo el equipo; Canales con los pasos y el botón.
 - **Primera corrida en producción:** 8 conectados, 0 avisos. Y un hallazgo: Level CR llevaba 18 días caído; el founder decidió hablar él con ellos (pausa a mano).
 - **Caída falsa en la cuenta de prueba:** sospechoso → desconectado + 1 aviso (campana a Hans, WhatsApp a Hans y Pietro sin duplicar) → sin repetir; vuelta → 1 aviso verde → sin repetir.
+
+## Apéndice 2026-12-10: con el motivo, el proveedor sí puede avisar
+
+- El proveedor **sí** tiene eventos de número y cuenta (`phone_number.quality_updated`/`.deleted`, `business_account.deleted`, `ACCOUNT_OFFBOARDED`/`RECONNECTED`), pero hay que **suscribir** el webhook (primero el deploy que los entiende, después la suscripción). Un `quality_updated` sin `updateEvent` es cambio de calidad y se descarta con nombre.
+- El evento anota la señal y pide la **misma** revisión del cron; así no se avisa dos veces.
+- **El aviso dice el motivo y qué hacer.** Dos familias: desconexión (celular sin abrir, número en otro teléfono, cambio de número) que se levanta sola cuando vuelve a mostrarse conectado, y **permiso revocado**, que no se levanta por la lista ni por reconectar. Una desconexión nunca pisa un permiso revocado.
+- **Recordatorio a los 10 días** sin uso del celular (coexistencia), antes de que Meta corte, una vez por episodio y en horario de oficina.
+- **El cliente también lo ve** (franja en toda la app y tarjeta en canales; la franja exige un chequeo de menos de 2 h). El agente de la bandeja es el primero que nota que no entra nada.
+- Un clic en «Conectar» sobre un número ya conectado puede romper el permiso: la pantalla y el servidor lo prohíben.

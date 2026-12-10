@@ -6,6 +6,180 @@ Cada decisión tiene fecha + qué + por qué + alternativas descartadas.
 >
 > **Para decisiones de PROMPTING heredadas del proyecto Momentum AI Chatbot Arquitect** (Jacó, Dr. Carlos, El Canal, Level, etc.) → ver `memory/prompting-decisions.md`. Son universos distintos: éste es el CRM SaaS, el otro es el método para construir prompts de chatbot de calidad.
 
+## 2026-12-09/10 — Bloque de once puntos: etiquetas excluyentes, «Pide humano» para el agente, texto legible de WhatsApp y el retiro de modelos queda programado
+
+**Contexto:** Hans pidió trabajar los puntos 1, 2, 3, 5, 6, 7, 8, 10, 11 y 12 del bloque mientras estaba afuera.
+
+**Decisión:**
+- **Etiquetas «una sola a la vez»** por grupo, con interruptor apagado en todos (D189, D195): «en algunos casos, varias etiquetas de un mismo grupo sí aplique para agregarse en un contacto». Los contactos que ya tienen dos no se tocan; la pantalla avisa cuántos son.
+- **El agente también tiene la pestaña «Pide humano»** (D182; revierte la consigna del 04-06).
+- **Cita con el evento borrado en Google:** se cancela con su motivo, aviso a quien atiende y horario libre; al lead no se le manda nada (D185).
+- **Formularios, productos y pedidos de WhatsApp en texto legible,** y corrección del histórico con respaldo (D188, D194).
+- **Costo real de la IA** anotado donde se hace cada llamada (D192) y tope de plantillas del conector (D193).
+- **Master de solo lectura** deja de poder escribir por la base (D190).
+- **Al mandar el link del formulario el chat se sigue marcando leído** (D191).
+- **Zonas de Hiopos publicadas con el bot apagado** (D183).
+- **Retiro de modelos de OpenAI** (gpt-4.1 el 14-01-2027): programado para la primera semana de enero, y antes se revisan los gastos.
+
+**Qué se descartó:**
+- Dejar solo la etiqueta más reciente de forma automática (queda para después).
+
+**Pendientes inmediatos:**
+- Publicar lo que quedó abierto: la bandeja por partes, el evento borrado, el master de solo lectura y marcar leído después de enviar.
+
+## 2026-12-08 — Un cierre cuenta el día que cerró; el pase queda sin leer
+
+**Contexto:** «Por campaña» contaba como cierre solo a quien además había entrado en el período; en el fin de semana, los pases de Di Garda aparecían como leídos en el celular.
+
+**Decisión:**
+- D178, ampliada por Hans: «la fecha del cierre debe ser el día que cerró, no importa cuándo haya entrado el lead», en todo el sistema.
+- El % de «Por campaña» es el histórico del anuncio; los clientes sin fecha de cierre cuentan solo en «Todo», sin inventarles fecha.
+- El turno en que el bot pasa a una persona no marca leído (D180, probado con un teléfono real: enviar por la API no limpia el contador, marcar leído sí).
+
+**Qué se descartó:**
+- Porcentaje de los que entraron en el período (castiga a los anuncios nuevos) y cierres ÷ leads del período (mezcla personas).
+
+**Pendientes inmediatos:**
+- Repetir la prueba del leído con el bot real.
+
+## 2026-12-07 — Exclusiones por flujo de seguimiento
+
+**Contexto:** Pietro pidió decir a quién no escribirle.
+
+**Decisión:**
+- La exclusión va en cada flujo, sin lista general (D175). Con una etiqueta o estado alcanza; lo programado se cancela y se revisa antes de enviar; el contacto no cambia de estado.
+- Si se quita la etiqueta, sale a lo sumo el mensaje que toca en ese momento.
+
+**Qué se descartó:**
+- Una lista general de exclusión.
+
+**Pendientes inmediatos:**
+- Frenar que se borre desde la pantalla un estado que un flujo usa.
+
+## 2026-12-05 — Acceso total al conector para Hans y Pietro
+
+**Contexto:** publicar un borrador de EPK quedó frenado por una llave fuera de la lista.
+
+**Decisión:**
+- Pietro y Hans tienen todo (D170): «necesito que Pietro tenga full acceso, absolutamente todo». La otra cuenta del equipo sigue con las herramientas de antes. Nunca: borrar datos, secretos, chats cerrados por privacidad ni los permisos del conector. Revierte D136.
+- Todo pase a una persona entra al CRM externo del cliente con dueño, con o sin cita (D172).
+- Una prueba de punta a punta con su CRM externo se hace sin pedir permiso al cliente, borrando el dato de prueba al terminar (D171).
+
+**Qué se descartó:**
+- Dejar el aviso de fallos permanentes del CRM externo como tarea de código: se mira a mano (D173).
+
+**Pendientes inmediatos:**
+- Mejoras chicas de la revisión del conector (D174), hechas el mismo día.
+
+## 2026-12-03/04 — El conector escribe directo, sin cola de aprobaciones; el cliente ve la caída
+
+**Contexto:** las retenciones del conector resultaron tediosas en el uso real y la caída de un número la veía solo la plataforma.
+
+**Decisión:**
+- Todo entra directo con historial, Deshacer y aviso (D164): «eso de hacerlos de la página lo siento como muy tedioso». Los apagados en serie responden que no en el chat.
+- Las plantillas van directo a Meta confirmadas en el chat (D161); los avisos del conector, en la campana y no por WhatsApp, salvo los de seguridad (D166).
+- El equipo comercial publica prompts directo desde Claude (D153).
+- El cliente también ve la caída de su número, en Canales y en la franja de arriba, y todos sus roles (D145): «el cliente es el que utiliza el CRM todos los días».
+- Suscribir el proveedor a los eventos de número y cuenta, avisar con el motivo y recordar a los 10 días sin uso del celular (D146).
+- No se pasa ningún número a «solo API» (D148).
+- Arreglar ya el bug de seguimientos que manda para atrás (D144).
+
+**Qué se descartó:**
+- La cola de aprobaciones y los aprobadores de plantillas.
+- Etiquetas en vez de zonas para la ubicación (D147): el analista llega tarde para agendar.
+
+**Pendientes inmediatos:**
+- Regla «etiqueta → grupo» encima de las zonas.
+
+## 2026-12-02 — Fase 2 del conector (escribir) y los mensajes que quedaban en cola
+
+**Contexto:** el equipo comercial necesita cambiar cosas, no solo leer; 135 mensajes del equipo estaban en «Enviando» desde julio.
+
+**Decisión:**
+- La fase 2 cubre borrador, estados, etiquetas, campos, horarios, seguimientos, formularios, catálogo, agenda y reglas de Meta (D132): «Este MCP debe estar en la capacidad de que Pietro, gracias al MCP, pueda hacer cambios y modificaciones en todo lado».
+- Claude puede pausar, ocultar o cerrar, sin borrar (D133).
+- La guía del sistema la sirve el propio conector (se actualiza sola).
+- Ruta estable para enviar, barrido de lo trabado, «Reintentar» y Skew Protection de Vercel (D139).
+- El CRM externo del cliente recibe «al agendar o al pasar» (D140).
+
+**Qué se descartó:**
+- Reenviar los mensajes viejos: solo se marcan como no enviados.
+
+**Pendientes inmediatos:**
+- Las demás acciones que se rompen con una pestaña vieja (las cubre Skew Protection).
+
+## 2026-11-30/12-01 — El conector MCP del CRM, fases 0 y 1, y el horario lo calcula el motor
+
+**Contexto:** el equipo comercial necesitaba ver el CRM desde su Claude; un bot decía «en unos minutos» con el negocio cerrado.
+
+**Decisión:**
+- Conector propio con OAuth de Supabase (D108), una conexión por persona con un código fijo (D109), sin máscara y con cuentas personales (D110), sesión de 30 días (D111) y el token aislado desde el día uno (D112).
+- Desde Claude también se ven las conversaciones (D114). Recomendación, no condición: apagar el entrenamiento con sus chats (D126).
+- Antes de la fase 2: desconexión que corta en el acto, revisión diaria del candado y frenar las funciones que se saltan la RLS (D123).
+- La fase 2 escribe en borrador y configuración del espacio; publicar, prender o apagar bots, mensajes, borrar y equipo, solo en el CRM (D128, después ampliado).
+- El horario lo calcula el motor y se arregla para todos (D97); con el negocio abierto, la próxima apertura solo como respuesta a «¿a qué hora abren?» (D106).
+- Avisos del sistema con plantillas UTILITY propias, estado real por id y push (D125, D129).
+- Cerrar la redirección abierta del login el mismo día (D107).
+
+**Qué se descartó:**
+- Registro automático de clientes OAuth; máscara de datos en las conversaciones.
+
+**Pendientes inmediatos:**
+- Decirle al autor del prompt que su único ejemplo de pase es el de horario abierto.
+
+## 2026-11-27 — Salida de un cliente de software: todo configurable, nada fijo en el código
+
+**Contexto:** un cliente nuevo (Hiopos) reparte llamadas por zona y usa su propio CRM.
+
+**Decisión:**
+- Zonas, rutas, horario, duración de llamadas y planes se configuran a mano en el sistema (D93): «no debe ser algo fijo».
+- El prompt del cliente se trabaja adentro, sacando solo restos de su sistema viejo, cada cambio anotado (D85, D88).
+- Planificar todo antes de construir; la fecha de salida se sostiene (D82, D83).
+- El nombre obligatorio de su CRM lo resolvemos nosotros (D81).
+- Su flujo viejo lo apagan ellos (D94).
+- Sin subir de plan al proveedor de WhatsApp para un solo cliente: se estudia conectarlo con la app propia (D78).
+
+**Qué se descartó:**
+- Mandarle un correo largo con preguntas al cliente.
+
+**Pendientes inmediatos:**
+- Las respuestas del cliente sobre zonas y automatizaciones.
+
+## 2026-11-26 — Givi sin WhatsApp de madrugada; el inventario crece
+
+**Contexto:** el número estuvo caído de 01:00 a 08:06.
+
+**Decisión:**
+- El rescate lo hace el equipo del cliente (D75); los seguimientos fallados no se reenvían.
+- Inventario: contar, cargar Excel y deshacer (D76).
+- Con los 1.704 contactos importados de EPK no se prende el bot hasta que el cliente conteste (D77).
+
+**Qué se descartó:**
+- Reenviar los 16 seguimientos fallidos (duplicaría el ritmo).
+
+**Pendientes inmediatos:**
+- La respuesta de EPK.
+
+## 2026-11-25 — Método de sesiones global, inventario en el chat y estado del contacto al agendar
+
+**Contexto:** el método de coordinadora e hijas funcionó el día anterior; Disumed trabajaba con Excel; Givi tenía contactos trabados en un estado.
+
+**Decisión:**
+- **Método de sesiones como regla global** de todos los proyectos de Hans (skill `coordinar-sesiones-registro-unico`).
+- **Inventario dentro del sistema,** sin Excel semanal; el bot dice «hay» o «no hay», con interruptor por negocio (D46); unidades y «Agotado» separados (D48).
+- **El estado del contacto cambia solo al agendar y cancelar,** por configuración de cada negocio y en la base (D61, D67).
+- **Fotos extra por producto** que el bot puede mandar y una sección «Información» (D29-D34).
+- **Largo de burbuja por negocio** y el recortador lo respeta (D38, D43).
+- **El mensaje automático del celular tampoco calla al bot si llega hasta 60 s después** (D69).
+- **Costos reales del mes** por negocio en Master (D65, D72).
+- **Comfortex sigue en Haiku** (D32) y con el analista barato (D45); los demás pasan solo si aciertan igual que el grande (D36).
+
+**Qué se descartó:**
+- El Excel semanal; reenviar a los 18 clientes sin respuesta a las cuentas (le toca a cada negocio).
+
+**Pendientes inmediatos:**
+- Los textos de los autores de prompts para mandar las fotos y la regla de noche.
+
 ## 2026-11-24 (noche) — Givi: en vivo sigue la v3; la v4.1 se mide en el borrador antes de publicar
 
 **Contexto:** Pietro vio que el bot de Givi hablaba como la v3: decía «reu», pasaba la conversación con el sí y mandaba el formulario a veces sí y a veces no. En «Probar bot», en cambio, se portaba como la v4.

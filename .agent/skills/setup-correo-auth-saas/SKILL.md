@@ -86,3 +86,7 @@ Este setup tiene **muchas piezas que se rompen en silencio** si las hacés en el
 - `verificar-funcionamiento-end-to-end` — la verificación e2e que cierra cada paso.
 - `habilitar-rls-tabla-expuesta` — seguridad de la DB del mismo SaaS.
 - `supabase-edge-function-secret-auth` — auth por bearer-secret de edge functions (mismo stack).
+
+## Apéndice 2026-12-10: validar el destino después del login
+
+`/auth/callback` hacía `redirect(origin + next)` sin validar: con `next=@otro.com` el usuario terminaba en otro dominio ya logueado (phishing). Una sola función de destino seguro para el callback, la confirmación y el resto: rechaza `//`, `/\`, barras invertidas, caracteres de control y rutas que resuelvan fuera del origen, con una prueba que exige que el callback la use.

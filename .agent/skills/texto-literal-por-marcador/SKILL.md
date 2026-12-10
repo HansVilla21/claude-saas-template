@@ -166,3 +166,11 @@ Lo que salió, corrida por corrida (US$1,34 las cinco):
 - `cargar-prompt-al-motor` — el prompt del autor se carga tal cual, y lo que choca se le reporta.
 - `catalogo-multifuncional-por-preset` — de dónde salen los ítems y la lista inline.
 - `verificar-funcionamiento-end-to-end` — la medición con el modelo real es la prueba; las pruebas unitarias no alcanzan.
+
+## Apéndice 2026-12-10: el código pone las fotos y hay que cuidar las limpiezas
+
+- **Las fotos las adjunta el código,** no el modelo: el modelo escribía el marcador 9 de 23 veces. Opción por negocio; la búsqueda trae primero los que tienen foto y **cuenta cuántos de todos la tienen** (si no, el modelo generaliza desde los 6 que ve: «ninguno trae foto»).
+- **Una limpieza puede borrar tu marcador:** el filtro de líneas repetidas borraba el reenvío del formulario (idéntico al primero) y daba 0 de 8 pedidos. Se arregló exentando el marcador. Antes de reescribir el prompt, mirá la salida **cruda** y los metadatos: `output_crudo` se guarda **después** de las limpiezas.
+- Un marcador sin cerrar llegaba al cliente: un `cerrarMarcadores` antes de enviar.
+- Un texto del módulo que describe el estado de los datos («no trae fotos») envejece y miente.
+- Un modelo barato prefiere la respuesta ya escrita en el prompt (tablas de medidas) a la herramienta.

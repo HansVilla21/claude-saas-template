@@ -1,105 +1,103 @@
 # Skill: Coordinar sesiones en paralelo con un registro único y decisiones numeradas
 
+> Capturada 2026-11-24, ampliada 2026-12-10 con el «Método de sesiones» que el founder dejó como regla global el 2026-11-25 y lo que se aprendió en dos semanas de usarlo.
+
 ## Cuándo usar esta skill
 
 - Un día con **varios frentes a la vez**: un coordinador (la sesión con la que habla el founder) y varias sesiones hijas, cada una con su punto.
-- El founder pierde el hilo:
-  1. le llega una decisión;
-  2. antes de contestarla, llega otra;
-  3. contesta la primera y la segunda se pierde.
+- El founder pierde el hilo: le llega una decisión, antes de contestarla llega otra, contesta la primera y la segunda se pierde.
 - Hay que entregar por bloques («el B arranca recién cuando el A esté completo y probado»).
 
-**Por qué existe.** El 2026-11-24, en el CRM de Momentum, Hans pidió este método para un día de 6 puntos urgentes más 8 tickets. Al terminar el bloque dijo: «me encanta ese registro que estamos llevando, así no me pierdo de nada… así me encanta trabajar».
+**Por qué existe.** El 2026-11-24, en el CRM de Momentum, Hans pidió este método para un día de 6 puntos urgentes más 8 tickets: «me encanta ese registro que estamos llevando, así no me pierdo de nada… así me encanta trabajar». Esa mañana salieron 7 decisiones de a una, 4 hijas trabajaron sin escribirle y nunca tuvo dos preguntas abiertas.
 
-Esa mañana:
-- **7 decisiones** salieron de a una;
-- **4 sesiones hijas** trabajaron en paralelo sin escribirle;
-- y Hans nunca tuvo dos preguntas abiertas a la vez.
+## La idea
 
-## Las cuatro reglas
+- **El founder habla solo con la coordinadora.** Ella parte lo que pide en tareas, abre una hija para cada tarea de trabajo real y le trae los reportes ordenados.
+- **Lo rápido lo hace la coordinadora** (una pregunta, leer algo, un cambio chico), sin abrir sesión.
+- Si le pide algo que lleva una hija, la coordinadora **se lo pasa con sus palabras**.
+- Siempre en su idioma, corto, con la conclusión primero y sin detalle técnico salvo que lo pida.
 
-### 1. Un registro de avance único, que lleva el coordinador
+## Proceso
 
-- Un archivo `progreso-AAAA-MM-DD.md` en la raíz del proyecto, **excluido de git**: se agrega a `.git/info/exclude`, porque puede nombrar clientes y el repo puede ser público.
+### 1. Un registro de avance único
+
+- `progreso-AAAA-MM-DD.md` en la raíz del proyecto, **excluido de git** (`.git/info/exclude`): puede nombrar clientes y el repo puede ser público.
 - Se actualiza **cada vez que algo cambia**, no al final.
-- Tiene una tabla por bloque con cada punto, su estado y la sesión que lo lleva. Los estados son estos cinco:
-  - **por hacer**;
-  - **en curso**, y en qué sesión;
-  - **esperando una decisión**, y cuál;
-  - **bloqueado**, y por qué;
-  - **probado y listo**.
-- Además tiene estas secciones:
-  - «Decisiones pendientes»;
-  - «Decisiones tomadas», con la cita textual del founder;
-  - «Para <quien escribe los prompts>», si aplica;
-  - «Fuera de los bloques», con lo que sigue abierto pero no se trabaja hoy;
-  - una bitácora corta.
+- Una tabla por bloque (punto, estado, sesión), «Decisiones pendientes», «Decisiones tomadas» con las palabras textuales, «Fuera de los bloques» y una bitácora corta. Plantilla en `assets/progreso-plantilla.md`.
 
-La plantilla está en `assets/progreso-plantilla.md`.
+Estados: ⚪ por hacer · 🔵 en curso, y en qué sesión · 🟡 espera una decisión, y cuál · 🔴 bloqueado, y por qué · 🟢 probado, falta subirlo o publicarlo · ✅ listo.
+
+**Lo nuevo que pide en el camino** entra con su propio número (A7, B9…) y va a la sesión que ya trabaja esa parte.
 
 ### 2. Las decisiones, de a una y numeradas
 
-- Cada decisión entra en «Decisiones pendientes» con:
-  - un **número fijo** (D1, D2…) que no cambia nunca;
-  - el punto al que pertenece;
-  - lo que se sabe, en 2 o 3 líneas;
-  - las opciones;
-  - **una recomendación**.
-- Se pregunta **solo la más vieja**. La siguiente no sale hasta que conteste esa.
-- Si una sesión hija necesita una decisión mientras el founder tiene otra abierta, se anota en la lista y **la hija sigue con otra cosa**.
-- Cuando contesta, el coordinador repite **«D3: decidiste tal cosa»**, la pasa a «Decisiones tomadas» con sus palabras y le reenvía a la hija esas mismas palabras.
-- **Si contesta algo que no corresponde** a la decisión preguntada, se le dice y no se aplica a otra.
-- **Lo menor lo decide el coordinador.** Por ejemplo, un detalle técnico con una respuesta segura y medida. Se anota en «Decisiones tomadas» como «(Menor, la tomé yo)», con el número que lo justifica. No se le pregunta al founder lo que sale de los datos.
+- Cada una entra a «Pendientes» con un **número fijo** (D1, D2…), el punto, lo que se sabe en 2 o 3 líneas, las opciones y **una recomendación**.
+- Se pregunta **solo la más vieja**. Si una hija necesita decidir mientras hay otra abierta, se anota y la hija sigue con otra cosa.
+- Cuando contesta: se repite «D3: decidiste tal cosa», pasa a «Tomadas» con sus palabras y esas mismas palabras se le reenvían a la hija.
+- Si contesta algo que no corresponde a la pregunta, se le dice y no se aplica a otra.
+- **Si no entiende una decisión,** se explica con un ejemplo concreto (un contacto con nombre, el mensaje, qué ve cada uno), comparando antes y después.
+- **Lo menor lo decide la coordinadora** (respuesta segura y medida) y lo anota como «(Menor, la tomé yo)». No se pregunta lo que sale de los datos.
 
-### 3. El reporte: corto y en un cuadrito
-
-Hans pidió explícitamente: «que no sea tanto texto… como en un cuadrito así».
+### 3. El reporte: un cuadrito
 
 ```
 | # | Punto | Estado |
 |---|---|---|
-| A1 | Disumed: fotos de productos | 🟢 Aprobado; la Cola lo está subiendo |
-| A2 | Plantilla a mano desde el chat | 🔵 Probado; falta la revisión y el merge |
-| A3 | EPK: chats viejos | ✅ Listo |
-| A4 | EPK: catálogo | ⚪ Arranca cuando suba A1 |
+| A1 | Fotos de productos | 🟢 Aprobado; se está subiendo |
+| A2 | Plantilla desde el chat | 🔵 Probado; falta la revisión |
+| A3 | Chats viejos | ✅ Listo |
 
 **Te toca:** <una sola cosa: la decisión más vieja o algo que tiene que probar>
 **Hecho:** <1-2 líneas desde el reporte anterior>
 ```
 
-- Íconos: ⚪ por hacer · 🔵 en curso · 🟡 espera decisión · 🔴 bloqueado · 🟢 probado (falta subir) · ✅ listo.
-- Sin código ni detalle técnico, salvo que lo pida.
+- Sin párrafos y sin código.
+- Si un texto es para que el founder lo copie y lo pegue (un mensaje a un cliente o a quien escribe los prompts), **va primero y en su propio bloque**, y corto (3 a 6 líneas).
 - Si la decisión se presenta con un diálogo de opciones, el cuadrito va arriba y la pregunta abajo.
+- **Un solo mensaje por tema.** El 27-11 le llegaron cinco en media hora sobre lo mismo, uno por cada refinamiento: «me mandaste muchos mensajes. Me perdí». Se junta todo en una versión final. Ante un «me perdí», se reinicia con 3 líneas.
 
-### 4. Las sesiones hijas no le escriben al founder
+### 4. El brief de cada hija
 
-Todo brief de una hija dice esto:
-- Reporta solo al coordinador (con su id), corto y en el idioma del founder.
-- Las decisiones van al coordinador con opciones y recomendación, y **mientras espera sigue con otra cosa**.
-- Antes de cambiar la config de un cliente, aplicar una migración, desplegar una función o pedir un merge, pide el OK por el coordinador.
-- Si necesita que el founder pruebe algo (tocar un botón, mirar el celular), se lo pide al coordinador, que se lo trae en el «Te toca».
+- **La tarea:** qué hacer, en qué archivos o lugares y qué cuenta como terminado.
+- **A quién reporta:** solo a la coordinadora (con su id), corto y en el idioma del founder. Si el founder le escribe directo, le contesta y le pasa a la coordinadora lo que cambió.
+- **Las decisiones:** con opciones y recomendación, y mientras espera sigue con otra cosa.
+- **OK antes de tocar lo que ven clientes reales** (publicar un prompt, cambiar la config de un bot en vivo, mandar un mensaje, borrar datos, aplicar una migración, pedir un merge): se pide por la coordinadora y se espera.
+- **Las pruebas que necesitan del founder** (su teléfono, mirar una pantalla): se las pide a la coordinadora, que las trae en el «Te toca».
+- **Corto,** con las rutas y lo ya decidido, para que no relea todo.
 
-## Cómo se arma el día
+### 5. Reglas de calidad
 
-1. **Partir los puntos por archivos que tocan.** Dos sesiones nunca editan lo mismo a la vez. Si dos puntos tocan lo mismo, van en la misma sesión uno detrás del otro, o el segundo espera el merge del primero. Esto queda escrito en el registro como «espera el merge de A1».
-2. **Elegir el modelo por punto:** Opus para causa de fondo, concurrencia o bot en vivo; Sonnet para pantallas con el plan claro. La revisión de Opus va antes de cada merge que toque producción.
-3. **Abrir las hijas en un solo mensaje**, cada una con su brief completo, y crear el registro.
-4. **Cerrar cada punto solo cuando está probado de verdad.** Que compile no cuenta. Cuenta, por ejemplo:
-   - la foto llegando al WhatsApp;
-   - el botón tocado y la etiqueta vista en la base, con un control negativo;
-   - la plantilla borrada y desaparecida del proveedor.
+- **«Hecho» quiere decir probado de verdad,** no que compila. Para un prompt: cargado tal cual, simulado o medido con casos reales y las transcripciones leídas. Para un botón: tocado, y el efecto visto en la base con un control negativo.
+- **No se le cree solo al reporte de una hija:** antes de darlo por listo se mira el archivo, el diff o la medición (`git diff origin/main...origin/<rama> | grep <la llave>`).
+- **Dos sesiones nunca editan el mismo archivo a la vez.** Si dos puntos lo tocan, van en la misma sesión.
+- **La coordinadora reparte los números** que son una secuencia compartida (migraciones): dos sesiones tomaron la misma.
+- **El modelo de cada hija** se elige por tarea, y lo que llega a clientes reales lo revisa el modelo grande antes.
+- **Nada se mergea sin que la hija haya terminado su turno** (se mergeó un PR mientras todavía empujaba) ni sin el OK del founder.
+- **Las pruebas que gastan en IA** van en tandas chicas y con tope; si van a costar más que unos pocos dólares, se avisa antes.
 
-## Gotchas medidos el 2026-11-24
+### 6. Lo que ya se aprendió
 
-- **Los mensajes a una sesión que está trabajando quedan en cola.** Una hija pidió dos veces el OK de una migración que ya se le había dado, porque el mensaje no le había llegado. Si una hija vuelve a pedir algo ya contestado, se le reenvía con la cita y la D correspondiente; no se le pregunta otra vez al founder.
-- **Una hija puede responder a lo viejo y cruzarse con lo nuevo.** El coordinador pidió que un arreglo fuera opcional por negocio, y la hija mandó un «listo» sin eso, escrito antes de leer el pedido. **Antes de pasar algo a la Cola, se mira el diff**, por ejemplo con `git diff origin/main...origin/<rama> | grep <la llave>`, y no solo el reporte.
-- **Para probar pantallas sin pedirle al founder que inicie sesión,** se usa el servidor local con el usuario de prueba del proyecto (en `.env.local`). El founder solo hace lo que exige su teléfono o su cuenta.
-- **Dos hijas que mandan cosas al mismo número de prueba** pueden confundir al founder. Si una ya mandó la plantilla que la otra iba a usar, se reaprovecha, y el «Te toca» dice exactamente cuál mensaje tocar y cuál NO.
-- **Los pedidos nuevos que aparecen en el camino** entran al registro con su propio número (A7) y se asignan a la sesión que ya trabaja esa zona.
+- **Un mensaje a una sesión que está trabajando queda en cola.** Si vuelve a pedir algo ya contestado, se le reenvía con su D; no se le pregunta de nuevo al founder.
+- **Una hija puede contestar a lo viejo y cruzarse con lo nuevo.** Antes de dar algo por listo, se revisa que tenga lo último que pidió.
+- **Lo que se decide en el chat se pierde si no se escribe:** va al registro en el momento.
+- **Para probar pantallas sin pedirle login al founder,** servidor local con el usuario de prueba del proyecto.
+- **Dos hijas que mandan cosas al mismo número de prueba** lo confunden: se reaprovecha y el «Te toca» dice cuál mensaje tocar y cuál no.
+- **Una instalación cortada rompe las copias que comparten dependencias** (quedaron 31 paquetes vacíos): revisar antes de culpar al código.
+
+### 7. Al cerrar el día
+
+Con «cerremos» o «guardá todo»: se actualiza el registro, queda en el `CLAUDE.md` o la memoria lo que una sesión futura necesita (qué quedó abierto y de quién depende) y se da el resumen del día en el cuadrito.
+
+## Output esperado
+
+- El registro del día al día, las decisiones numeradas con la cita, hijas que reportan solo a la coordinadora y un cuadrito con un único «Te toca».
+
+## Ejemplo
+
+**Input:** «Tengo 6 cosas urgentes y 8 tickets, no me quiero perder».
+
+**Output:** registro con bloques A y B, cuatro hijas con sus briefs, y cada respuesta: cuadrito + «Te toca: D3» + «Hecho: A1 subido y probado en tu teléfono».
 
 ## Relacionado
 
-- `cosechas-en-paralelo-sin-pisarse`: varias sesiones sobre el mismo repo.
-- `rama-de-salida-varios-prs`: juntar varios PRs y subirlos de una vez.
-- `perfil-de-operador-del-founder`: documentar cómo se le responde al humano que dirige.
-- `tarjeta-de-hoy-una-sola-cosa`: el mismo principio de «una sola cosa» para el founder.
+- `cosechas-en-paralelo-sin-pisarse`, `rama-de-salida-varios-prs`, `perfil-de-operador-del-founder`, `tarjeta-de-hoy-una-sola-cosa`.

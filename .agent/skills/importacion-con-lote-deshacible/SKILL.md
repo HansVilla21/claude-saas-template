@@ -165,3 +165,11 @@ anteriores quedan sin lote a propósito. Commit `455581b`, EN VIVO.
 - `historial-importaciones-deshacer` — el paso siguiente: historial de todas las importaciones y
   deshacer cualquiera, incluido lo que «completar» rellenó en contactos que ya existían (sin
   revertir dos veces).
+
+## Apéndice 2026-12-10: conteos e inventario por Excel
+
+- Cada fila del lote lleva **lo que la persona vio**: si cambió mientras contaba, se salta y se nombra.
+- La misma clave con filas distintas se **rechaza**.
+- Deshacer una carga vieja **no puede pisar un conteo posterior** (así un 50 terminaba en 0), y un deshacer que no hizo nada no marca el lote como deshecho.
+- El cruce y el «Exportar» leen **en páginas**: se cortaban en 1.000 filas con 2.465 productos.
+- Separar **unidades** de **«Agotado»**: el 0 es solo un número; si el bot depende del inventario lo decide un interruptor, y «Agotado» se marca a mano.

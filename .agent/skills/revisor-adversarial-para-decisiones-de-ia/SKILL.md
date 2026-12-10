@@ -147,3 +147,10 @@ Referencia en el CRM (`crm-v2/`): `src/lib/bot/analisis-verificador.ts` (el revi
 - **Lo que quedó:** el revisor ("¿qué falta?"), temperatura 0, `revision` antes de `falta`; si falla, no se mueve. Más la verificación de citas en un solo mensaje. Banco: 26 de 26; prematuros frenados 20 de 20.
 - **Costo:** unas 175 revisiones por semana, menos de US$1.
 - **Revisor sobre el caso del input:** `revision: "Pide día y hora confirmados por los dos y el link enviado. El lead preguntó 'a las 9am?' y el negocio no lo confirmó; no hay link en ningún mensaje del negocio."` · `falta: "la confirmación del horario y el link de la llamada"` → el estado queda como estaba, con el motivo en los avisos.
+
+## Apéndice 2026-12-10: el decisor barato no sirve para todos
+
+- Un modelo barato como decisor más el revisor grande pasó en un negocio y **no** en otros cinco: se mide **negocio por negocio**.
+- Se compara por el **efecto sobre el registro**, no por la palabra devuelta.
+- El banco tiene que darle el registro **como estaba** (deshaciendo con el historial); si no, coincide de más.
+- Los modelos de razonamiento rechazan `temperature` y `max_tokens`.

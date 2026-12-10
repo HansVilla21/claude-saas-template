@@ -2,12 +2,14 @@
 
 Lo lleva la sesión principal. El bloque B arranca recién cuando el A esté completo y probado.
 
+Estados: ⚪ por hacer · 🔵 en curso · 🟡 espera decisión · 🔴 bloqueado · 🟢 probado (falta subir) · ✅ listo.
+
 ## Bloque A — <nombre>
 
 | # | Punto | Estado | Sesión |
 |---|---|---|---|
-| A1 | <punto> | **Por hacer** | <link a la sesión> |
-| A2 | <punto> | **En curso**: <en qué está> | <link> |
+| A1 | <punto> | ⚪ Por hacer | <link a la sesión> |
+| A2 | <punto> | 🔵 En curso: <en qué está> | <link> |
 
 Notas:
 - <qué puntos tocan los mismos archivos y en qué orden van>

@@ -210,3 +210,12 @@ Relacionadas: `webhook-contar-event-types-antes-de-arreglar`,
 `clasificar-por-lista-no-por-fallback`, `probar-migracion-contra-base-viva-con-rollback`,
 `config-que-deja-el-sistema-mudo` (fallar hacia el lado barato),
 `whatsapp-proactivo-a-staff`, `verificar-funcionamiento-end-to-end`.
+
+## Apéndice 2026-12-10: enviar por la API no limpia el contador del celular
+
+Medido en una prueba real: mandar la respuesta por la API **no** limpia el contador de no leídos de la app; **marcar leído sí**. De ahí:
+
+- El turno en que el bot **pasa la conversación a una persona no marca leído**: el chat tiene que verse sin leer en el celular. (En un turno posterior solo queda sin leer el último mensaje: no existe «marcar como no leído».)
+- La pestaña «Pide humano» incluye las conversaciones con la ventana de 24 h vencida: antes un pase pendiente desaparecía al vencer.
+- Marcar leído **después** de enviar y solo si algo salió está construido pero no publicado al cerrar esta cosecha.
+- La lectura aplica también al equipo: los pendientes con la ventana vencida se pierden de vista si el filtro mira la ventana.

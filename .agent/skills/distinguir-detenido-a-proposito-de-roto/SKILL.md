@@ -150,3 +150,10 @@ Conclusión que cambia la decisión: la preocupación de fondo era correcta —n
 - `probar-migracion-contra-base-viva-con-rollback` — el bloque que siempre aborta.
 - `config-que-deja-el-sistema-mudo` — el otro lado: el silencio que ni siquiera deja registro.
 - `webhook-fanout-sin-reconciliacion` — cuando el evento se pierde y nadie reconcilia.
+
+## Apéndice 2026-12-10: el panel pintaba todo en rojo
+
+El panel mostraba **FAILED** todo lo que no fuera terminado o en curso: 1.953 de 2.914 turnos en rojo en 24 h con **cero** fallidos. Eran turnos reemplazados (la persona volvió a escribir) u omitidos (lo atiende alguien).
+
+- Una **sola función** decide la pastilla y el filtro: «Contestó», «Reemplazado (por qué)», «Omitido (motivo)», «En curso», «Colgado» (más viejo que el tiempo de turno muerto) y «Error». «Solo errores» muestra fallidos, parciales y colgados.
+- El motor **nombra** por qué se retira (`mensaje_borrado`, `ya_contestado`) en vez de un genérico, sin cambiar decisiones.

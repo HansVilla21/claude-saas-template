@@ -135,3 +135,12 @@ text | audio | image | media_no_legible (whitelist → disculpa) | edit (procesa
 ```
 
 con `main[0..3]` sin moverse, para no desconectar el clic de anuncio que ese fallback rescataba.
+
+## Apéndice 2026-12-10: formularios, productos y pedidos de WhatsApp
+
+Los formularios (`interactive.nfm_reply`), los productos y los pedidos del carrito (`type: order`) caían en «Respuesta interactiva» o «Mensaje no compatible», y **el bot leía eso literal** (358 mensajes).
+
+- Un módulo que clasifica **por lista** (gemelo en los dos webhooks, con una prueba que exige que sean iguales): lo que no conoce devuelve `null` y sigue como antes.
+- Los formularios salen legibles («Respondió el formulario: Nombre = …»), sin tokens, con las tildes que Meta borra.
+- Los códigos de producto que manda Meta en un pedido **no coinciden** con los de tu catálogo (0 de 14): se muestran tal cual y se avisa, o el bot dice «no me aparece».
+- El histórico se corrige con un script en seco por defecto, con respaldo y idempotente, incluyendo la memoria del bot (que tiene su propia copia del texto).

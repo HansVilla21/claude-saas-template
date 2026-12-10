@@ -163,3 +163,10 @@ revisa en qué ambientes está tildada — y si era solo para probar, se destild
 - [ ] Redesplegar el preview desde git (commit vacío) y confirmar el alias con `get_deployment`.
 - [ ] Probar, y confirmar el valor con el log de la bandera, no por cómo "se ve".
 - [ ] Antes de mergear: ¿la bandera sigue marcada en un ambiente donde no debería prenderse?
+
+## Apéndice 2026-12-10: un merge no es un deploy
+
+- Vercel **no publicó** merges de `main`, y deploys tardíos de commits viejos terminaron en producción.
+- Después de cada merge: confirmar un deploy **con ese sha** en menos de 3 minutos; si no, publicarlo por la API con `gitSource`; vigilar una hora (el `data-dpl-id` de `/login`) y promover el correcto.
+- GitHub respondió 500 al mergear y el merge **sí** estaba en `main`, sin marcar el PR ni avisar a Vercel. Se mira la rama, no la respuesta.
+- Para una pestaña vieja que llama server actions que ya no existen, Skew Protection (ver `envios-que-sobreviven-al-deploy`).

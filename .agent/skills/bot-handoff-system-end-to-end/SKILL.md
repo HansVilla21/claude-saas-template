@@ -257,3 +257,10 @@ Fix manual inmediato para una conversación trabada: `UPDATE conversations SET b
 - `supabase-realtime-broadcast-pattern` — para que la UI se entere instantáneo del cambio de handoff_status
 - `inbox-message-bubble-render` — el banner naranja se renderiza en chat-panel
 - `bot-anti-loop-detector` (futura) — para el reason `bot_stuck` cuando lo automatices
+
+## Apéndice 2026-12-10: quién recibe el aviso del pase
+
+- El trigger excluía del aviso al «actor» = `coalesce(auth.uid(), quien_asignó)`. Los pases del bot **no tienen sesión**, así que quien se había asignado el chat no recibía nada: 31 de 164 pases en 30 días. Se excluye **solo** `auth.uid()`.
+- Si quien tenía la conversación **ya no está** en el equipo, el aviso va a dueños y administradores (incluido el dueño de la plataforma que no es miembro).
+- **Llenar el formulario puede ser un pase** (interruptor por formulario, apagado). La persona recibe el puente al instante; antes de la primera burbuja se vuelve a revisar si ya hay una persona o un pase pendiente, para no mandar dos puentes.
+- Un pase nuevo no marca el chat como leído (ver `coexistencia-leido-y-sin-leer`).

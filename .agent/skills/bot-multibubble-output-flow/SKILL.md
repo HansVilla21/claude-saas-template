@@ -88,3 +88,7 @@ puede que te pasen los 3 y esta bien
 - "puede que te pasen los 3 y esta bien"
 
 Relacionada con: `bot-llm-marker-expand-pattern` (el Code de markers), `n8n-information-extractor-schema-mode` (modos de schema), `inbox-message-bubble-render` (render del lado CRM). Caso real completo: `memory/leccion-2026-06-12-pipeline-completo-bot-momentum.md`.
+
+## Apéndice 2026-12-10: el largo de burbuja es por negocio
+
+El largo máximo de cada burbuja se puede cambiar por negocio (defecto 220, sin cambio para nadie). **El que acorta tiene que respetar el mismo número** y pedir `ceil(objetivo / largo)` líneas: con la burbuja agrandada pero pidiendo «hasta 2 líneas», la versión corta llegaba en dos burbujas aunque entraba en una. Sin la llave, el pedido queda letra por letra (comparadas 480 combinaciones: 0 diferencias).
