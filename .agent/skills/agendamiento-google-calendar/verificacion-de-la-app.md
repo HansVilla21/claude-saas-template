@@ -87,3 +87,81 @@ Textos cortos en inglés en pantalla para el revisor: «Busy times from Google a
   - `freebusy` sacado y la justificación guardada.
 - **Falta:** grabar el video y enviar desde el Centro de verificación. Google responde por correo en días o
   semanas.
+
+---
+
+## Apéndice 2026-12-16: el envío, y lo que de verdad lo bloquea
+
+Capturado al volver a esto mes y medio después, en el mismo CRM. El pendiente decía «falta grabar el
+video y enviar desde el Centro de verificación». **El video no era el bloqueo.** Lo que sigue es lo que
+costó la vuelta, en el orden en que apareció.
+
+### 1. «Prepare for verification» está apagado hasta que la marca esté verificada Y publicada
+
+La tarjeta «Data access status» del Centro de verificación dice que falta verificar el acceso a los
+datos, y el botón para enviar aparece **gris, sin explicar por qué**. El motivo está en la línea de
+abajo: *«Debes verificar y publicar la información de tu marca antes de solicitar la verificación»*.
+
+Son **dos pasos**, y tener los campos guardados no es ninguno de los dos:
+
+1. En **Información de la marca**, botón **«Verificar la marca»**. Google revisa los enlaces en el
+   momento (acá contestó al instante, sin persona del otro lado).
+2. Después, **«Publicar desarrollo de la marca»**. El resultado verificado **vence a los 7 días** si no
+   se publica, y hasta publicarlo la marca sigue sin mostrarse a los usuarios.
+
+### 2. La página principal declarada tiene que enlazar la política declarada, y eso se mide
+
+Es el punto 2 de «Antes de enviar», y volvió a pasar: el campo había vuelto de
+`momentum-lab-ai.com/crm` a la raíz `www.momentum-lab-ai.com`, y **la raíz enlaza la política del
+sitio** (`/privacidad`), no la del producto (`crm.momentum-lab-ai.com/privacy`), que es la declarada.
+
+Se comprueba en diez segundos, sin abrir el navegador:
+
+```bash
+curl -s -L https://TU-PAGINA-PRINCIPAL | grep -o -iE 'href="[^"]*(privac|terms)[^"]*"' | sort -u
+```
+
+Dos cosas más, en la misma pasada:
+
+- que la política y las condiciones respondan **200 sin sesión** — si viven dentro del producto es fácil
+  que queden detrás del login;
+- que la política enlace la *Google API Services User Data Policy*.
+
+Acá se corrigió el campo **antes** de pedir la verificación de la marca, y la marca verificó al
+instante. **No se probó con el valor viejo**, así que no está medido que fuera eso lo que la habría
+frenado: se corrigió porque es un motivo de rechazo documentado, no porque Google lo hubiera
+rechazado.
+
+### 3. Un permiso agregado después NO se entera solo, y puede no ser sensible
+
+`calendar.calendarlist.readonly` entró al código en noviembre y en Google Cloud seguía sin declarar.
+Al declararlo, Google lo puso en **«Tus permisos no sensibles»**: un permiso no sensible no necesita
+justificación ni video. O sea que **no todo permiso de Calendar es sensible** — conviene mirar en qué
+tabla cae antes de dar por hecho que suma trabajo. En «Acceso a los datos» hay tres tablas: no
+sensibles, sensibles (con un triángulo de aviso) y restringidos.
+
+La justificación es **un solo campo de 1.000 caracteres para todos los permisos**, no uno por permiso.
+
+### 4. El cuestionario final
+
+Cuatro preguntas, y para un producto que usan clientes externos las cuatro van en **No**: no es de uso
+personal, no es interna, no es de desarrollo o pruebas, no es un complemento SMTP de Gmail para
+WordPress. Después hay **dos casillas** que se marcan; la de la **evaluación CASA** habla de permisos
+**restringidos**, así que no aplica cuando el único delicado es sensible.
+
+### 5. El video: no hay duración mínima, y el campo es uno solo
+
+El «2 a 3 minutos» de arriba es un techo, no un piso: si en un minuto se ve todo, sirve. Lo que se
+revisa es que se lea el `client_id` en la barra de direcciones y que se vean los pasos. **El formulario
+tiene un único campo de link de YouTube**, así que todo tiene que entrar en un video. Va como **«No
+listado»**: en «Privado» el revisor no lo puede abrir.
+
+### 6. Qué pasa al enviar
+
+- Primer correo del equipo de Confianza y Seguridad: **3 a 5 días**. Revisión completa: **4 a 6 semanas**.
+- **No se rompe nada mientras dura:** Google avisa que la pantalla de consentimiento aprobada sigue en
+  uso.
+- Mientras esté en revisión, **no tocar permisos, marca ni estado de publicación** — el propio
+  formulario avisa que cambiarlos atrasa el proceso.
+- Las etapas que Google va marcando: página principal, política de privacidad, funciones de la app,
+  lineamientos de marca, acceso a los datos adecuado, permisos mínimos y requisitos adicionales.
